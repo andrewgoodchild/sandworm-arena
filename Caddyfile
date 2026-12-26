@@ -1,0 +1,12 @@
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+	# The game ships no favicon; answer the browser's automatic request quietly.
+	respond /favicon.ico 204
+	file_server
+}

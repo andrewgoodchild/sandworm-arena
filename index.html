@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Sandworm Arena</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-mode="ready">
+    <svg style="position: absolute; width: 0; height: 0" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="heart" viewBox="0 0 24 24">
+          <path d="M12 22 2 12C-4 4 6-2 12 5 18-2 28 4 22 12Z" />
+        </symbol>
+        <symbol id="worm" viewBox="0 0 24 24">
+          <path
+            d="M3 19h12a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          />
+          <path d="M14 2h5l4 3-4 3h-5Z" />
+        </symbol>
+        <symbol id="gem" viewBox="0 0 24 24">
+          <path d="m12 0 4 6-4 17L8 6ZM1 10l4-2 5 15-8-7Zm22 0-4-2-5 15 8-7Z" />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M2 9h4l6-5v16l-6-5H2Z" />
+          <path
+            d="M15 8q4 4 0 8m3-11q7 7 0 14"
+            stroke="currentColor"
+            stroke-width="2"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path d="M2 9h4l6-5v16l-6-5H2Z" />
+          <path d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" />
+        </symbol>
+        <symbol id="head" viewBox="0 0 28 24">
+          <path d="M1 7 7 2h14l6 5-3 11-7 4h-6l-7-4Z" />
+          <path style="fill: var(--c)" d="m5 8 7 3-2 3-4-2Zm18 0-7 3 2 3 4-2Z" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24">
+          <path
+            d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"
+            stroke="currentColor"
+            stroke-width="2"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="M5 2v20l16-10Z" /></symbol>
+      </defs>
+    </svg>
+    <canvas id="world"></canvas>
+    <div id="shade"></div>
+    <noscript>Enable JavaScript to ride.</noscript>
+    <div id="graphicsError" role="alert" hidden>
+      WebGL 2 is unavailable. Enable hardware acceleration or open the game in a browser with WebGL
+      2.
+    </div>
+    <header>
+      <h1>Sandworm Arena</h1>
+    </header>
+    <section id="compass"><canvas width="680" height="88"></canvas><i></i></section>
+    <section id="map">
+      <canvas width="528" height="528" aria-label="11 by 11 arena map, north up"></canvas>
+      <footer>
+        <span>Turn <b id="turn">000</b></span
+        ><span id="alive">4 alive</span>
+      </footer>
+    </section>
+    <section id="roster"></section>
+    <div id="tags"></div>
+    <div id="aim"><i></i></div>
+    <div id="notice" role="status"></div>
+    <section id="stats">
+      <div class="stat vital">
+        <svg><use href="#heart" /></svg>Health <b id="health">100</b>
+      </div>
+      <div class="track vital"><div id="bar"></div></div>
+      <div id="statsRow">
+        <div class="stat">
+          <svg><use href="#worm" /></svg>Length <b id="length">3</b>
+        </div>
+        <div class="stat vital">
+          <svg><use href="#gem" /></svg>Food <b id="food">0</b>
+        </div>
+      </div>
+    </section>
+    <div id="action">
+      <div id="settings">
+        <label id="modeChoice"
+          >Game mode<select id="ruleset">
+            <option value="standard" selected>Standard</option>
+            <option value="royale">Royale</option>
+            <option value="duels">Duels</option>
+            <option value="constrictor">Constrictor</option>
+          </select></label
+        >
+        <label
+          >Turn speed<select id="speed">
+            <option value="950">Relaxed</option>
+            <option value="600">Cruise</option>
+            <option value="420" selected>Normal</option>
+            <option value="280">Fast</option>
+          </select></label
+        >
+        <label
+          >Dust level<select id="dust">
+            <option value="0">Off</option>
+            <option value="0.45">Light</option>
+            <option value="1" selected>Normal</option>
+            <option value="1.6">Heavy</option>
+          </select></label
+        >
+        <div id="pigment" role="group" aria-label="Worm colour">
+          <span>Worm colour</span>
+          <button data-color="#ffda83" aria-label="Gold" aria-pressed="true"></button>
+          <button data-color="#ff6356" aria-label="Red" aria-pressed="false"></button>
+          <button data-color="#53e2e9" aria-label="Cyan" aria-pressed="false"></button>
+          <button data-color="#ce90ff" aria-label="Violet" aria-pressed="false"></button>
+          <input
+            id="customColor"
+            type="color"
+            value="#ffda83"
+            aria-label="Custom worm colour"
+            title="Custom colour"
+          />
+        </div>
+      </div>
+      <button id="start" class="primary">
+        <svg><use href="#play" /></svg>Start ride <kbd>Space</kbd>
+      </button>
+      <div id="hints">
+        <button data-turn="-1"><kbd>A</kbd> Steer left</button
+        ><button data-turn="1">Steer right <kbd>D</kbd></button>
+      </div>
+      <div id="timer"><div></div></div>
+    </div>
+    <nav>
+      <button id="audio" title="Mute sound (M)" aria-label="Mute sound">
+        <svg><use href="#sound" /></svg>
+      </button>
+      <button id="help" title="How to play" aria-label="How to play">?</button>
+      <button id="full" title="Fullscreen (F)" aria-label="Fullscreen">
+        <svg><use href="#expand" /></svg>
+      </button>
+      <button id="stop" title="Pause (Esc)" aria-label="Pause">
+        <svg><use href="#pause" /></svg>
+      </button>
+    </nav>
+    <dialog>
+      <form method="dialog"><button aria-label="Close" id="close">×</button></form>
+      <h2></h2>
+      <figure id="finalTurn" hidden>
+        <canvas width="528" height="528" aria-label="Positions on the final turn"></canvas>
+        <figcaption></figcaption>
+      </figure>
+      <div id="detail"></div>
+      <button id="confirm" class="primary"></button>
+      <button id="restart">New match</button>
+    </dialog>
+    <script src="assets/three.js"></script>
+    <script src="src/rules.js"></script>
+    <script src="src/dust.js"></script>
+    <script src="src/rider.js"></script>
+    <script src="assets/worm-hide.js"></script>
+    <script src="src/worms.js"></script>
+    <script src="src/film.js"></script>
+    <script src="src/desert.js"></script>
+    <script src="src/props.js"></script>
+    <script src="src/scene.js"></script>
+    <script src="src/sound.js"></script>
+    <script src="src/map.js"></script>
+    <script src="src/modes.js"></script>
+    <script src="src/game.js"></script>
+  </body>
+</html>

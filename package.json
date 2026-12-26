@@ -1,0 +1,20 @@
+{
+  "name": "sandworm-arena",
+  "version": "1.0.0",
+  "description": "A first-person 3D sandworm riding game with turn-based arena rules",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/rules.test.js test/game.test.js",
+    "test:browser": "node --test test/browser.test.mjs test/modes.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "prettier": "3.10.3"
+  }
+}

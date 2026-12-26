@@ -1,0 +1,24 @@
+# Artwork notes
+
+The game is photographed like a 1962 desert epic: 70mm scale, one hard low sun and a Technicolor print.
+
+- **Light.** A single warm sun low in the east. Open sky fills the shadows with blue.
+- **Colour.** Amber sand, red sandstone and a polarised cobalt sky. Food is the only blue on the ground. Crimson cloth marks the boundary.
+- **Print.** `src/film.js` separates the colours, blooms the highlights, bends distant air with heat and adds fine grain.
+- **Type.** Marcellus for titles and numbers, Alegreya Sans for everything else.
+
+The sky, dunes, massifs, sand, rider, dust and worms are all procedural. The hide texture is the only image in use.
+
+## Earlier artwork
+
+An earlier sky panorama (`sunset.png`, since removed from the project) was made with the built-in imagegen tool.
+
+Use case: stylized-concept. Ultra-wide 3:1 panoramic skybox matte painting texture for an original AAA science fiction desert racing video game. A breathtaking, photorealistic, extremely cinematic golden hour sunset landscape, viewed from the desert floor. Vast glowing orange amber sky with delicate long thin diagonal wispy clouds and airborne dust, gradation from burnt sienna along the upper edge to luminous honey apricot near horizon. A single brilliant ivory round setting sun with warm soft glow, its disk diameter 11% of image HEIGHT, at 60% from left and 50% down the frame. Distant jagged sandstone mesas and crags with layered atmospheric perspective, rich dark ochre-brown sculpted vertical fluted rock spires and massive monolithic cliffs rising dramatically on both flanks especially left third, distant pale hazy glowing misty gap in center, a few sweeping dune crests at bases catching slivers of sunlight. Horizon 73 percent down the image. Bottom quarter is a perfectly empty level plain of warm golden orange sand with fine windblown dust. Epic scale and strong graphic silhouettes. Asymmetric natural composition, luminous light scattering, refined detail and subtle film grain, high-end environment concept art. No blue, no water, no grass, no buildings, absolutely no people or animals or vehicles, no text, no UI, no borders. 3072x1024 wide.
+
+A later horizon (`silver-dunes.webp`, also removed) was made with the built-in imagegen tool and then compressed to WebP.
+
+Use case: stylized-concept. Original panoramic skybox matte painting texture only for a cinematic desert riding game. Ultra-wide 3:1 image. Cool overcast alien desert of endless windblown ash-grey sand, a vast luminous hazy pale ice-blue sky (#cee3e6) grading into pearl mist. Sparse soft high wisps of fog, diffuse cool sunlight through haze slightly right of center, no visible sun disk. A few majestic slate-grey eroded rock ridges to left and far right recede at different depths into vapor, fluted, monolithic and low, in the far distance. Sweeping silver-grey dunes with pale windblown crests beneath them in several layers, silhouettes diminishing in the distance, centre open to a huge misty expanse. Horizon exactly 80% down image, bottom 20% empty flat silver-grey sandy plain (#949fa2) catching drifting dust. Desaturated, almost monochromatic palette of cool greys and pale cyan, detailed, ethereal and ominous, photographic fine grain, cinematic atmospheric scattering. Camera level just above desert floor. No water, no snow, no vegetation, no animals, no people, no vehicles, no buildings, no worms, no UI, no text, no warm colors, no orange. 3072x1024 panorama.
+
+The hide texture in `assets/worm-hide.js` was created with the built-in imagegen tool. It is embedded as a JPEG data URL so WebGL can use it when the game is opened from the filesystem.
+
+Use case: stylized-concept. Create a photorealistic seamless square TILEABLE PBR material texture, grayscale ALBEDO MAP, filling the whole image edge to edge. Orthographic macro scan of deeply weathered pale gray organic hide of a huge burrowing desert invertebrate, a cross between elephant skin, rugged fossilized fibrous bark, and the mineral-dusted cracked natural carapace of a giant animal. Massive tactile age and extremely fine natural roughness, eroded chips, fine sediment powder in cracks, stretched interlocking uneven fissures, coarse diagonal cracks and dense small wrinkles irregularly extending along the vertical grain. Broad continuous subtly ridged weathered surfaces with very fine, irregular layered creases. Base tone a light warm neutral gray, raised edges chalky pale, cracks dark gray. Aim average brightness 70 percent. NO fish scales, no reptile scales, no distinct repeated pattern or tiles, no decorative features. Flat even diffuse lighting across the entire field, no strong directional shadows or highlights, no vignette, no perspective, perfectly flat surface, no objects, no animal forms, no landscape, no color, no text or UI, no frame. 1024x1024 square.
