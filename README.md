@@ -1,10 +1,12 @@
 # Sandworm Arena
 
+### ▶ [Play now: sandworm-arena-production.up.railway.app](https://sandworm-arena-production.up.railway.app)
+
 **Ride a giant sandworm, first person, through a desert shot like a 1962 widescreen epic. Outlast every other rider.**
 
 ![Riding a gold sandworm toward three open-jawed rivals, with a blue food crystal ahead and red sandstone cliffs on the horizon](docs/images/hero.jpg)
 
-**[Play it in your browser](https://sandworm-arena-production.up.railway.app)**, or download the project and open `index.html`. There is nothing to install or build. You need a browser with WebGL 2.
+Play it [in your browser](https://sandworm-arena-production.up.railway.app), or download the project and open `index.html`. There is nothing to install or build. You need a browser with WebGL 2.
 
 ![A few seconds of play: steering between rivals as sand flies up from the worms](docs/images/ride.webp)
 
@@ -86,20 +88,21 @@ There is more about the look in the [artwork notes](docs/ART.md).
 
 ### Where things are
 
-| File                             | What it does                                              |
-| -------------------------------- | --------------------------------------------------------- |
-| [`src/rules.js`](src/rules.js)   | Turns, collisions, modes and rival decisions. No graphics |
-| [`src/game.js`](src/game.js)     | The main loop, input, settings and dialogs                |
-| [`src/modes.js`](src/modes.js)   | Mode names and instructions                               |
-| [`src/map.js`](src/map.js)       | The map and compass                                       |
-| [`src/sound.js`](src/sound.js)   | Wind, rumbles and notes                                   |
-| [`src/scene.js`](src/scene.js)   | Camera, lighting and moving the worms                     |
-| [`src/worms.js`](src/worms.js)   | Worm bodies, jaws and hide                                |
-| [`src/rider.js`](src/rider.js)   | Your gloves, hooks and reins                              |
-| [`src/desert.js`](src/desert.js) | Sky, land, sand and the Royale storm                      |
-| [`src/props.js`](src/props.js)   | Fence, food crystals and blowing sand                     |
-| [`src/dust.js`](src/dust.js)     | Dust thrown up by the worms                               |
-| [`src/film.js`](src/film.js)     | Bloom, heat shimmer, colour and grain                     |
+| File                                   | What it does                                              |
+| -------------------------------------- | --------------------------------------------------------- |
+| [`src/rules.js`](src/rules.js)         | Turns, collisions, modes and rival decisions. No graphics |
+| [`src/game.js`](src/game.js)           | The main loop, input, settings and dialogs                |
+| [`src/modes.js`](src/modes.js)         | Mode names and instructions                               |
+| [`src/map.js`](src/map.js)             | The map and compass                                       |
+| [`src/sound.js`](src/sound.js)         | Wind, rumbles and notes                                   |
+| [`src/scene.js`](src/scene.js)         | Camera, lighting and moving the worms                     |
+| [`src/worms.js`](src/worms.js)         | Worm bodies, jaws and hide                                |
+| [`src/rider.js`](src/rider.js)         | Your gloves, hooks and reins                              |
+| [`src/desert.js`](src/desert.js)       | Sky, land, sand and the Royale storm                      |
+| [`src/props.js`](src/props.js)         | Fence, food crystals and blowing sand                     |
+| [`src/dust.js`](src/dust.js)           | Dust thrown up by the worms                               |
+| [`src/film.js`](src/film.js)           | Bloom, heat shimmer, colour and grain                     |
+| [`src/analytics.js`](src/analytics.js) | Optional anonymous play counts                            |
 
 ## Develop
 
@@ -115,6 +118,10 @@ npm run format        # tidies the code with Prettier
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a mode or a file.
 
 To host your own copy, serve the folder from any static web server. The included `Dockerfile` does this with Caddy.
+
+### Play counts
+
+The hosted game anonymously counts visits, and rides started and finished in each mode, without cookies. Downloaded copies send nothing. To count plays on your own copy, run the Docker image with `GOATCOUNTER_CODE` set to your [GoatCounter](https://www.goatcounter.com) site code. Without it, counting is off.
 
 ## Credits and license
 

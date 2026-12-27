@@ -20,7 +20,8 @@ test('rider camera, queued turns, pause, elimination and rematch', () => {
   );
   const nodes = {},
     listeners = {},
-    windowListeners = {};
+    windowListeners = {},
+    hits = [];
   function element(id) {
     return (nodes[id] ??= {
       children: [],
@@ -81,6 +82,7 @@ test('rider camera, queued turns, pause, elimination and rematch', () => {
     document,
     window: {
       addEventListener: (event, callback) => (windowListeners[event] ??= []).push(callback),
+      goatcounter: { count: (hit) => hits.push(hit.path) },
     },
     performance: { now: () => now },
     Image: class {
@@ -197,6 +199,7 @@ test('rider camera, queued turns, pause, elimination and rematch', () => {
   element('#speed').value = '420';
   element('#speed').onchange();
   const previewFov = fov;
+  assert.deepEqual(hits, []);
   key('Space');
   frames(4);
   assert.equal(run('board.turn'), 0);
@@ -252,6 +255,8 @@ test('rider camera, queued turns, pause, elimination and rematch', () => {
   assert.match(element('#finalTurn figcaption').textContent, /eliminated/);
   key('Space');
   frames(2);
+  // Pausing does not count as another ride, but a rematch does.
+  assert.deepEqual(hits, ['play-standard', 'finished-standard', 'play-standard']);
   assert.equal(run('mode'), 'playing');
   assert.equal(run('board.turn'), 0);
   // One parallel head at the left, only the trailing body at the right.
@@ -383,6 +388,7 @@ test('rider camera, queued turns, pause, elimination and rematch', () => {
     run("board.sandworms.slice(1).forEach(s=>s.death='Out')");
     frames(8);
     assert.equal(run('mode'), 'over');
+    assert.deepEqual(hits.slice(-2), ['play-' + ruleset, 'finished-' + ruleset]);
   }
   element('#ruleset').value = 'standard';
   element('#speed').value = '950';
@@ -404,6 +410,30 @@ test('rider camera, queued turns, pause, elimination and rematch', () => {
   key('Space');
   frames(1);
   assert.equal(run('look'), 0);
+});
+
+test('the play counter loads only when the server supplies a site code', () => {
+  const source = read('src/analytics.js');
+  const slot = '{{env "GOATCOUNTER_CODE"}}';
+  assert.equal(source.split(slot).length, 2);
+  for (const [code, expected] of [
+    [slot, []],
+    ['', []],
+    ['example', ['https://example.goatcounter.com/count']],
+  ]) {
+    const added = [];
+    const context = vm.createContext({
+      window: {},
+      document: {
+        createElement: () => ({ dataset: {} }),
+        head: { append: (script) => added.push(script.dataset.goatcounter) },
+      },
+    });
+    vm.runInContext(source.replace(slot, code), context);
+    assert.deepEqual(added, expected);
+    // A blocked or missing counter must never stop a ride.
+    vm.runInContext("trackEvent('play-standard')", context);
+  }
 });
 
 test('hide detail preserves the pigment, and long bodies resize and shrink safely', () => {

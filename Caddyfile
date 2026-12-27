@@ -6,6 +6,11 @@
 :{$PORT:8080} {
 	root * /srv
 	encode zstd gzip
+	# Fill in the optional play counter's site code. See src/analytics.js.
+	@analytics path /src/analytics.js
+	templates @analytics {
+		mime text/javascript
+	}
 	# The game ships no favicon; answer the browser's automatic request quietly.
 	respond /favicon.ico 204
 	file_server

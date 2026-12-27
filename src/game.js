@@ -251,6 +251,7 @@ function start() {
   hud();
   queued();
   message(modes[board.mode].goal, 1.4);
+  trackEvent('play-' + board.mode);
 }
 function queued() {
   document
@@ -319,6 +320,7 @@ function advance() {
     finalMap();
     $('#finalTurn figcaption').textContent = 'Turn ' + board.turn + ' · × eliminated';
     setMode('over');
+    trackEvent('finished-' + board.mode);
     show(
       'over',
       title,
